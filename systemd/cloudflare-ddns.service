@@ -1,0 +1,14 @@
+[Unit]
+Description=Cloudflare DDNS updater (one A record)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Put the real values in this file, owned by root, mode 600:
+#   CF_API_TOKEN=...        single-zone DNS Edit token, nothing more
+#   CF_ZONE_ID=...
+#   CF_RECORD_ID=...
+#   CF_RECORD_NAME=home.example.com
+EnvironmentFile=/etc/cloudflare-ddns.env
+ExecStart=/usr/local/bin/ddns.sh
